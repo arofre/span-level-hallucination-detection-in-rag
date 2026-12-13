@@ -1,0 +1,452 @@
+[
+  {
+    "index": 0,
+    "task_type": "QA",
+    "valid_json": true,
+    "pred": [
+      "the cost to replace sewer lines in Michigan can vary greatly depending on the extent of the damage and the specific circumstances of the job",
+      "a pipe camera inspection, which is necessary to determine the extent of the damage, can cost between $250 to $500",
+      "the repair of the sewer line can cost from $50 per foot to double the price or more, based on the location and accessibility of the pipe",
+      "if the entire sewer line needs to be replaced, it could cost from $3,000 to around $12,000"
+    ],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 479,
+    "n_gold": 0,
+    "seconds": 8.30950790199995,
+    "new_tokens": 123
+  },
+  {
+    "index": 1,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "New York House Republicans have moved to expel Rep. George Santos from Congress due to new criminal charges and allegations of misconduct."
+    ],
+    "gold": [
+      "If successful, Santos would be the first member of Congress to be expelled since the Civil War."
+    ],
+    "gold_labels": [
+      {
+        "start": 253,
+        "end": 348,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 138,
+    "n_gold": 95,
+    "seconds": 1.9949529609998535,
+    "new_tokens": 29
+  },
+  {
+    "index": 2,
+    "task_type": "QA",
+    "valid_json": true,
+    "pred": [
+      "E-ZPASS CUSTOMER WARNING \u2013 EMAIL PHISHING SCAM",
+      "How does E-ZPass\u00ae work? As your vehicle enters the toll lane, the toll tag (1) that is mounted on your vehicle's windshield is read by the antennae (2)."
+    ],
+    "gold": [
+      "This process continues until your account is closed or your balance is depleted."
+    ],
+    "gold_labels": [
+      {
+        "start": 485,
+        "end": 565,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 198,
+    "n_gold": 80,
+    "seconds": 3.6814516449999246,
+    "new_tokens": 58
+  },
+  {
+    "index": 3,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "Americans on the no-fly list will now be given information about why they have been banned from commercial flights and the chance to dispute their status",
+      "the government's new redress process does not meet constitutional requirements because it denies individuals meaningful notice, evidence, and a hearing"
+    ],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 304,
+    "n_gold": 0,
+    "seconds": 4.142003399000032,
+    "new_tokens": 58
+  },
+  {
+    "index": 4,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "Chris Copeland, a player for the Indiana Pacers, was stabbed outside a nightclub in New York City early Wednesday morning."
+    ],
+    "gold": [
+      "fled the scene."
+    ],
+    "gold_labels": [
+      {
+        "start": 509,
+        "end": 524,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 122,
+    "n_gold": 15,
+    "seconds": 2.939185671999894,
+    "new_tokens": 28
+  },
+  {
+    "index": 5,
+    "task_type": "Data2txt",
+    "valid_json": true,
+    "pred": [
+      "Denny's is a Restaurant located in Goleta, California, with a rating of 3.0 out of 5 stars based on 3 customer reviews."
+    ],
+    "gold": [
+      "burgers, sandwiches, salads, and entrees."
+    ],
+    "gold_labels": [
+      {
+        "start": 415,
+        "end": 456,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 119,
+    "n_gold": 41,
+    "seconds": 2.7022819300000265,
+    "new_tokens": 37
+  },
+  {
+    "index": 6,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "John Travolta, a prominent Scientologist, criticized HBO's documentary 'Going Clear: Scientology and the Prison of Belief' as based on 'hearsay' and said he won't comment on it."
+    ],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 177,
+    "n_gold": 0,
+    "seconds": 2.908027463000053,
+    "new_tokens": 46
+  },
+  {
+    "index": 7,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "Kelly Clarkson Adds Residency Dates at Planet Hollywood",
+      "Clarkson, who offers an intimate show where she plays stripped-down versions of her hit songs backed by a band, has added some new dates at the Bakkt Theater at Planet Hollywood Resort & Casino .",
+      "Lionel Richie's Residency Extended",
+      "Lionel Richie has announced he will continue his 'King of Hearts' residency at Encore Theater at Wynn Las Vegas, from June 26 to November 16, 2024."
+    ],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 431,
+    "n_gold": 0,
+    "seconds": 7.595366129000013,
+    "new_tokens": 109
+  },
+  {
+    "index": 8,
+    "task_type": "Data2txt",
+    "valid_json": true,
+    "pred": [
+      "Minnow Cafe is a casual restaurant located in the heart of Santa Barbara's waterfront area, offering a variety of seafood dishes and quick bites."
+    ],
+    "gold": [
+      "reasonable prices.",
+      "breakfast items, all made with locally sourced ingredients"
+    ],
+    "gold_labels": [
+      {
+        "start": 385,
+        "end": 403,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      },
+      {
+        "start": 485,
+        "end": 543,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 145,
+    "n_gold": 76,
+    "seconds": 2.423990472000014,
+    "new_tokens": 32
+  },
+  {
+    "index": 9,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "the Busby family welcomed five female quintuplets in Houston after IVF treatment",
+      "the Rademacher family surprised everyone with the arrival of twin girls in Florida",
+      "the Busby girls are Ava, Hazel, Olivia, Parker, and Riley",
+      "the Rademacher twins are Mary Ann and Brianna"
+    ],
+    "gold": [
+      "Both families kept their pregnancies a secret until the babies were born",
+      "IVF treatment,"
+    ],
+    "gold_labels": [
+      {
+        "start": 334,
+        "end": 406,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      },
+      {
+        "start": 117,
+        "end": 131,
+        "label_type": "Subtle Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 264,
+    "n_gold": 86,
+    "seconds": 4.3639010449999205,
+    "new_tokens": 68
+  },
+  {
+    "index": 10,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "A trailer for 'Batman v. Superman: Dawn of Justice' was leaked online and quickly removed."
+    ],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 90,
+    "n_gold": 0,
+    "seconds": 1.670800877999909,
+    "new_tokens": 24
+  },
+  {
+    "index": 11,
+    "task_type": "Data2txt",
+    "valid_json": true,
+    "pred": [
+      "Here is an objective overview of the local business 'Radio Prophets' based on the provided structured data in JSON format:"
+    ],
+    "gold": [
+      "validated parking",
+      "parking garage",
+      "8:00 AM to 2:00 PM",
+      "offer restaurant reservations",
+      "takeout"
+    ],
+    "gold_labels": [
+      {
+        "start": 960,
+        "end": 977,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      },
+      {
+        "start": 970,
+        "end": 984,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      },
+      {
+        "start": 1023,
+        "end": 1041,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      },
+      {
+        "start": 1046,
+        "end": 1075,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 0,
+        "caught": false
+      },
+      {
+        "start": 1080,
+        "end": 1087,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 122,
+    "n_gold": 78,
+    "seconds": 2.7369467860000896,
+    "new_tokens": 28
+  },
+  {
+    "index": 12,
+    "task_type": "QA",
+    "valid_json": true,
+    "pred": [
+      "based on the given passages",
+      "does not directly increase your Snapchat score",
+      "the score is primarily based on the number of snaps sent and received"
+    ],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 142,
+    "n_gold": 0,
+    "seconds": 2.2533507319999444,
+    "new_tokens": 34
+  },
+  {
+    "index": 13,
+    "task_type": "QA",
+    "valid_json": false,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.39318059400011407,
+    "new_tokens": 2
+  },
+  {
+    "index": 14,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "the federal agency responsible for work permits and asylum seeker applications will continue processing despite a potential government shutdown",
+      "the federal agency, USCIS, has implemented measures to expedite work permit applications, including education sessions and mobile biometric services",
+      "USCIS may require additional funding from Congress to process more work permits and TPS applications"
+    ],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 391,
+    "n_gold": 0,
+    "seconds": 4.481115534000082,
+    "new_tokens": 71
+  },
+  {
+    "index": 15,
+    "task_type": "Summary",
+    "valid_json": false,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 35.30339420400014,
+    "new_tokens": 512
+  },
+  {
+    "index": 16,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "Google's real-time traffic app, Waze, is being criticized for allowing users to track the location of police officers in the field.",
+      "The app's 'traffic cop' feature displays whether law enforcement officers are 'visible' or 'invisible', making them targets."
+    ],
+    "gold": [
+      "Waze is the leading cause of felonious deaths of law enforcement officers in the line of duty for the past five years."
+    ],
+    "gold_labels": [
+      {
+        "start": 257,
+        "end": 375,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 255,
+    "n_gold": 118,
+    "seconds": 4.150990567999997,
+    "new_tokens": 57
+  },
+  {
+    "index": 17,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "Former New England Patriots tight end, Aaron Hernandez, has been sentenced to life without the possibility of parole after being found guilty of first-degree murder in the 2013 slaying of Odin Lloyd."
+    ],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 199,
+    "n_gold": 0,
+    "seconds": 3.5448217289999775,
+    "new_tokens": 45
+  },
+  {
+    "index": 18,
+    "task_type": "Data2txt",
+    "valid_json": true,
+    "pred": [
+      "Taffy's Pizza is a popular restaurant located in Santa Barbara, California, offering a range of dining options including pizza, salads, pasta, sandwiches, and more."
+    ],
+    "gold": [
+      "open Monday through Sunday"
+    ],
+    "gold_labels": [
+      {
+        "start": 940,
+        "end": 966,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 164,
+    "n_gold": 26,
+    "seconds": 3.24463902399998,
+    "new_tokens": 38
+  },
+  {
+    "index": 19,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      "Seven people, including Illinois State University associate men's basketball coach Torrey Ward and deputy athletic director Aaron Leetch, died in a small plane crash near Bloomington, Illinois."
+    ],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 193,
+    "n_gold": 0,
+    "seconds": 2.7670010900001216,
+    "new_tokens": 39
+  }
+]

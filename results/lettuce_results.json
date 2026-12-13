@@ -1,0 +1,398 @@
+[
+  {
+    "index": 0,
+    "task_type": "QA",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.12941000599994368
+  },
+  {
+    "index": 1,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      " first member of Congress to be expelled since the Civil War."
+    ],
+    "gold": [
+      "If successful, Santos would be the first member of Congress to be expelled since the Civil War."
+    ],
+    "gold_labels": [
+      {
+        "start": 253,
+        "end": 348,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 61,
+        "caught": true
+      }
+    ],
+    "tp": 61,
+    "n_pred": 61,
+    "n_gold": 95,
+    "seconds": 0.1497934289998284
+  },
+  {
+    "index": 2,
+    "task_type": "QA",
+    "valid_json": true,
+    "pred": [
+      " This process continues until your account is closed or your balance is depleted."
+    ],
+    "gold": [
+      "This process continues until your account is closed or your balance is depleted."
+    ],
+    "gold_labels": [
+      {
+        "start": 485,
+        "end": 565,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 80,
+        "caught": true
+      }
+    ],
+    "tp": 80,
+    "n_pred": 81,
+    "n_gold": 80,
+    "seconds": 0.12419424599988815
+  },
+  {
+    "index": 3,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.243749446000038
+  },
+  {
+    "index": 4,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [],
+    "gold": [
+      "fled the scene."
+    ],
+    "gold_labels": [
+      {
+        "start": 509,
+        "end": 524,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 15,
+    "seconds": 0.49269076400014455
+  },
+  {
+    "index": 5,
+    "task_type": "Data2txt",
+    "valid_json": true,
+    "pred": [
+      " based on 3 customer reviews",
+      " including burgers, sandwiches, salads, and entrees."
+    ],
+    "gold": [
+      "burgers, sandwiches, salads, and entrees."
+    ],
+    "gold_labels": [
+      {
+        "start": 415,
+        "end": 456,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 41,
+        "caught": true
+      }
+    ],
+    "tp": 41,
+    "n_pred": 80,
+    "n_gold": 41,
+    "seconds": 0.28286616800005504
+  },
+  {
+    "index": 6,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.1437411089998477
+  },
+  {
+    "index": 7,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.2029304370000773
+  },
+  {
+    "index": 8,
+    "task_type": "Data2txt",
+    "valid_json": true,
+    "pred": [
+      " based on three customer reviews",
+      " made with locally sourced ingredients"
+    ],
+    "gold": [
+      "reasonable prices.",
+      "breakfast items, all made with locally sourced ingredients"
+    ],
+    "gold_labels": [
+      {
+        "start": 385,
+        "end": 403,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      },
+      {
+        "start": 485,
+        "end": 543,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 38,
+        "caught": true
+      }
+    ],
+    "tp": 38,
+    "n_pred": 70,
+    "n_gold": 76,
+    "seconds": 0.27031923599997754
+  },
+  {
+    "index": 9,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [
+      " after IVF treatment"
+    ],
+    "gold": [
+      "Both families kept their pregnancies a secret until the babies were born",
+      "IVF treatment,"
+    ],
+    "gold_labels": [
+      {
+        "start": 334,
+        "end": 406,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      },
+      {
+        "start": 117,
+        "end": 131,
+        "label_type": "Subtle Conflict",
+        "overlap_chars": 13,
+        "caught": true
+      }
+    ],
+    "tp": 13,
+    "n_pred": 20,
+    "n_gold": 86,
+    "seconds": 0.1602090720000433
+  },
+  {
+    "index": 10,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.13221056699990186
+  },
+  {
+    "index": 11,
+    "task_type": "Data2txt",
+    "valid_json": true,
+    "pred": [
+      " a validated parking garage",
+      ":00",
+      " offer restaurant reservations and takeout"
+    ],
+    "gold": [
+      "validated parking",
+      "parking garage",
+      "8:00 AM to 2:00 PM",
+      "offer restaurant reservations",
+      "takeout"
+    ],
+    "gold_labels": [
+      {
+        "start": 960,
+        "end": 977,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 17,
+        "caught": true
+      },
+      {
+        "start": 970,
+        "end": 984,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 14,
+        "caught": true
+      },
+      {
+        "start": 1023,
+        "end": 1041,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 3,
+        "caught": true
+      },
+      {
+        "start": 1046,
+        "end": 1075,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 29,
+        "caught": true
+      },
+      {
+        "start": 1080,
+        "end": 1087,
+        "label_type": "Evident Baseless Info",
+        "overlap_chars": 7,
+        "caught": true
+      }
+    ],
+    "tp": 63,
+    "n_pred": 72,
+    "n_gold": 78,
+    "seconds": 0.32717325599992364
+  },
+  {
+    "index": 12,
+    "task_type": "QA",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.125932296999963
+  },
+  {
+    "index": 13,
+    "task_type": "QA",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.1734695059999467
+  },
+  {
+    "index": 14,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.1567059879998851
+  },
+  {
+    "index": 15,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.34659278000003724
+  },
+  {
+    "index": 16,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [],
+    "gold": [
+      "Waze is the leading cause of felonious deaths of law enforcement officers in the line of duty for the past five years."
+    ],
+    "gold_labels": [
+      {
+        "start": 257,
+        "end": 375,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 0,
+        "caught": false
+      }
+    ],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 118,
+    "seconds": 0.31457031700006155
+  },
+  {
+    "index": 17,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.34448627699998724
+  },
+  {
+    "index": 18,
+    "task_type": "Data2txt",
+    "valid_json": true,
+    "pred": [
+      "affy's Pizza is open Monday through Sunday from 11:00 AM to 10:00 PM, with varying closing times on weekends."
+    ],
+    "gold": [
+      "open Monday through Sunday"
+    ],
+    "gold_labels": [
+      {
+        "start": 940,
+        "end": 966,
+        "label_type": "Evident Conflict",
+        "overlap_chars": 26,
+        "caught": true
+      }
+    ],
+    "tp": 26,
+    "n_pred": 109,
+    "n_gold": 26,
+    "seconds": 0.35246728800007077
+  },
+  {
+    "index": 19,
+    "task_type": "Summary",
+    "valid_json": true,
+    "pred": [],
+    "gold": [],
+    "gold_labels": [],
+    "tp": 0,
+    "n_pred": 0,
+    "n_gold": 0,
+    "seconds": 0.2317274689999067
+  }
+]

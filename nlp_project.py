@@ -7,17 +7,17 @@ Original file is located at
     https://colab.research.google.com/drive/1ASKDAdy56nB8kINZzUmeWn9Z431x_EBC
 """
 
-!pip install -U transformers peft datasets accelerate lettucedetect matplotlib
+#!pip install -U transformers peft datasets accelerate lettucedetect matplotlib
 
 import gc
 import json
 import math
 import random
 import time
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import torch
 import torch.nn.functional as F
 from datasets import load_dataset
@@ -36,6 +36,8 @@ EPOCHS = 1
 LR = 1e-4
 SEED = 42
 BAD_QUALITY = {"incorrect_refusal", "truncated"}
+RESULTS_DIR = Path("results")
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 random.seed(SEED)
 torch.manual_seed(SEED)
@@ -187,8 +189,10 @@ for epoch in range(EPOCHS):
         best = val_loss
         model.save_pretrained("best_adapter")
 
-with open("loss_list.json", "w") as f:
+with open(RESULTS_DIR / "loss_list.json", "w") as f:
     json.dump(loss_list, f)
+with open(RESULTS_DIR / "training_metadata.json", "w") as f:
+    json.dump({"epochs": EPOCHS, "batches_per_epoch": len(train_loader)}, f)
 
 def char_positions(response, spans):
     found, missing = set(), 0
@@ -204,11 +208,22 @@ def char_positions(response, spans):
 def make_record(i, row, pred, p, p_missing, valid, seconds):
     gold_labels = get_labels(row)
     g = {c for l in gold_labels for c in range(l["start"], l["end"])}  # exact offsets
+    recorded_labels = []
+    for label in gold_labels:
+        start, end = label["start"], label["end"]
+        overlap_chars = len(p.intersection(range(start, end)))
+        recorded_label = {
+            k: label.get(k) for k in ("start", "end", "label_type")
+        }
+        recorded_label.update({
+            "overlap_chars": overlap_chars,
+            "caught": overlap_chars > 0,
+        })
+        recorded_labels.append(recorded_label)
     return {
         "index": i, "task_type": row["task_type"], "valid_json": valid,
         "pred": pred, "gold": [l["text"] for l in gold_labels],
-        "gold_labels": [{k: l.get(k) for k in ("start", "end", "label_type")}
-                        for l in gold_labels],
+        "gold_labels": recorded_labels,
         "tp": len(p & g), "n_pred": len(p) + p_missing, "n_gold": len(g),
         "seconds": seconds,
     }
@@ -249,23 +264,9 @@ def evaluate_qwen(filename):
         results.append(record)
         if (i + 1) % 100 == 0:
             print(f"test {i + 1}/{len(test_data)}", flush=True)
-    with open(filename, "w") as f:
+    with open(RESULTS_DIR / filename, "w") as f:
         json.dump(results, f, indent=2)
     return results, torch.cuda.max_memory_allocated() / 1e9
-
-window = max(1, min(200, len(loss_list) // 20))
-smooth = [sum(loss_list[i - window:i]) / window
-          for i in range(window, len(loss_list) + 1)]
-plt.figure(figsize=(3.3, 2.2))
-plt.plot(range(window, len(loss_list) + 1), smooth)
-for e in range(1, EPOCHS):
-    plt.axvline(e * len(train_loader), color="grey", ls=":", lw=0.8)
-
-plt.xlabel("Training batch")
-plt.ylabel("Training loss")
-plt.savefig("loss.pdf", bbox_inches="tight")
-plt.show()
-plt.close()
 
 test_data = load_dataset("wandb/RAGTruth-processed", split="test")
 test_data = test_data.filter(lambda r: r["quality"] not in BAD_QUALITY)
@@ -315,38 +316,8 @@ for i, row in enumerate(test_data):
         make_record(i, row, [s["text"] for s in spans], p, 0, True, seconds))
 peak_gb["LETTUCEDETECT"] = torch.cuda.max_memory_allocated() / 1e9
 
-with open("lettuce_results.json", "w") as f:
+with open(RESULTS_DIR / "lettuce_results.json", "w") as f:
     json.dump(lettuce_records, f, indent=2)
 
-def summarize(name, rs):
-    tp = sum(r["tp"] for r in rs)
-    precision = tp / max(sum(r["n_pred"] for r in rs), 1)
-    recall = tp / max(sum(r["n_gold"] for r in rs), 1)
-    f1 = 2 * precision * recall / max(precision + recall, 1e-9)
-
-    ex_tp = sum(bool(r["pred"]) and bool(r["gold"]) for r in rs)
-    ex_precision = ex_tp / max(sum(bool(r["pred"]) for r in rs), 1)
-    ex_recall = ex_tp / max(sum(bool(r["gold"]) for r in rs), 1)
-    ex_f1 = 2 * ex_precision * ex_recall / max(ex_precision + ex_recall, 1e-9)
-
-    acc = sum(bool(r["pred"]) == bool(r["gold"]) for r in rs) / len(rs)
-    bad = sum(not r["valid_json"] for r in rs)
-    print(f"{name:10} n={len(rs):4} | span P={precision:.3f} R={recall:.3f} F1={f1:.3f} "
-          f"| example P={ex_precision:.3f} R={ex_recall:.3f} F1={ex_f1:.3f} "
-          f"| acc={acc:.3f} invalid={bad}")
-
-
-ALL = [("BASELINE", base_records), ("LORA", records),
-       ("LETTUCEDETECT", lettuce_records)]
-
-for label, rs in ALL:
-    print(f"\n{label}")
-    summarize("All", rs)
-    for task in sorted({r["task_type"] for r in rs}):
-        summarize(task, [r for r in rs if r["task_type"] == task])
-
-print("Inference cost")
-for label, rs in ALL:
-    t = sorted(r["seconds"] for r in rs)
-    print(f"{label:14} median {t[len(t) // 2]:.3f}s | p95 {t[int(0.95 * (len(t) - 1))]:.3f}s | "
-          f"{1000 * sum(t) / len(t):.0f} GPU-s per 1000 | peak {peak_gb[label]:.1f} GB")
+with open(RESULTS_DIR / "peak_gb.json", "w") as f:
+    json.dump(peak_gb, f, indent=2)
