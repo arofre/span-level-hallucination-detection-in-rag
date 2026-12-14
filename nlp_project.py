@@ -15,6 +15,7 @@ import math
 import random
 import time
 from pathlib import Path
+import argparse
 
 import matplotlib
 matplotlib.use("Agg")
@@ -28,8 +29,22 @@ from torch.nn.utils.rnn import pad_sequence
 from torch.utils.data import DataLoader
 from transformers import AutoModelForCausalLM, AutoTokenizer, get_linear_schedule_with_warmup
 
-SMOKE_TEST = True
-MODEL_NAME = "Qwen/Qwen3-0.6B"#"Qwen/Qwen3-8B"
+TEST_RUN = False
+SMALL_MODEL = False
+
+parser = argparse.ArgumentParser()
+parser.add_argument("-test", action="store_true")
+parser.add_argument("-small", action="store_true")
+
+args = parser.parse_args()
+
+if args.test:
+    TEST_RUN = True
+
+if args.small:
+    SMALL_MODEL = True
+
+MODEL_NAME = "Qwen/Qwen3-0.6B" if SMALL_MODEL else "Qwen/Qwen3-8B"
 BATCH_SIZE = 2
 ACCUM = 2
 EPOCHS = 1
@@ -49,7 +64,7 @@ model = AutoModelForCausalLM.from_pretrained(
 lora_config = LoraConfig(
     r=16,
     lora_alpha=32,
-    target_modules="all-linear",
+    target_modules=["q_proj", "v_proj"] if SMALL_MODEL else "all-linear",
     lora_dropout=0.05,
     bias="none",
     task_type="CAUSAL_LM",
@@ -119,7 +134,7 @@ def collate(examples):
 data = load_dataset("wandb/RAGTruth-processed", split="train")
 data = data.filter(lambda r: r["quality"] not in BAD_QUALITY)
 data = data.shuffle(seed=SEED)
-if SMOKE_TEST:
+if TEST_RUN:
     data = data.select(range(200))
 
 contexts = sorted(set(data["context"]))
@@ -271,7 +286,7 @@ def evaluate_qwen(filename):
 test_data = load_dataset("wandb/RAGTruth-processed", split="test")
 test_data = test_data.filter(lambda r: r["quality"] not in BAD_QUALITY)
 test_data = test_data.shuffle(seed=SEED)
-if SMOKE_TEST:
+if TEST_RUN:
     test_data = test_data.select(range(20))
 
 set_peft_model_state_dict(model, load_file("best_adapter/adapter_model.safetensors"))
